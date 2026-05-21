@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宠物数字生命性格克隆系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { text-align: center; color: white; padding: 40px 0; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .card { background: white; border-radius: 16px; padding: 30px; margin: 20px 0; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        .card h2 { color: #333; margin-bottom: 20px; font-size: 1.5em; }
+        .modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 30px 0; }
+        .module { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border-radius: 12px; padding: 25px; text-align: center; }
+        .module h3 { color: #2d3748; margin-bottom: 10px; }
+        .module p { color: #4a5568; font-size: 0.9em; line-height: 1.6; }
+        .btn { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 30px; border: none; border-radius: 8px; font-size: 1.1em; cursor: pointer; text-decoration: none; margin: 10px; transition: transform 0.3s; }
+        .btn:hover { transform: translateY(-3px); }
+        .demo-area { background: #f8fafc; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .input-group { margin: 15px 0; }
+        .input-group label { display: block; margin-bottom: 8px; color: #4a5568; font-weight: 600; }
+        .input-group input, .input-group textarea, .input-group select { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1em; }
+        .input-group textarea { height: 100px; resize: vertical; }
+        .result { background: #1a202c; color: #68d391; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; margin-top: 20px; white-space: pre-wrap; max-height: 400px; overflow-y: auto; }
+        .flow-diagram { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px; margin: 30px 0; }
+        .flow-step { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 25px; border-radius: 10px; text-align: center; min-width: 150px; }
+        .flow-arrow { font-size: 2em; color: #667eea; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+        .stat { text-align: center; padding: 20px; background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%); border-radius: 10px; }
+        .stat-value { font-size: 2em; font-weight: bold; color: #667eea; }
+        .stat-label { color: #4a5568; margin-top: 5px; }
+        .footer { text-align: center; color: white; padding: 30px 0; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐾 宠物数字生命性格克隆系统</h1>
+            <p>基于碎片化多模态数据的宠物数字生命性格克隆与自适应交互</p>
+        </div>
+
+        <div class="card">
+            <h2>📋 系统概述</h2>
+            <p>本系统通过AI技术从宠物生前的碎片化历史数据（照片、视频、音频、文字描述等）中提取情境化性格特征，结合主人哀伤阶段动态调整虚拟宠物交互策略，为失去宠物的主人提供个性化数字生命陪伴。</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">128</div>
+                    <div class="stat-label">性格向量维度</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">哀伤阶段识别</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">核心模块</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">处理阶段</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔄 核心处理流程</h2>
+            <div class="flow-diagram">
+                <div class="flow-step">碎片数据输入<br><small>照片/视频/音频/文本</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">时间轴事件图<br><small>对齐+聚合+GNN</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">跨模态门控<br><small>一致性校验</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">哀伤交互引擎<br><small>双向耦合策略</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">交互策略输出<br><small>个性化陪伴</small></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🧩 核心模块</h2>
+            <div class="modules">
+                <div class="module">
+                    <h3>📊 时间轴事件图</h3>
+                    <p>将碎片化异构数据对齐到统一时间轴，构建事件图，通过GNN消息传递提取情境化性格特征向量</p>
+                </div>
+                <div class="module">
+                    <h3>🔗 跨模态门控</h3>
+                    <p>计算图像、音频、文本的情感一致性，低一致性触发人工校验，高一致性执行门控融合</p>
+                </div>
+                <div class="module">
+                    <h3>💔 哀伤交互引擎</h3>
+                    <p>基于Kübler-Ross模型评估用户哀伤阶段，与宠物性格双向耦合生成自适应交互策略</p>
+                </div>
+                <div class="module">
+                    <h3>🎯 情境化性格</h3>
+                    <p>非全局静态标签，而是随情境变化的高维性格向量，保留宠物在不同场景下的性格差异</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎮 在线演示</h2>
+            <div class="demo-area">
+                <div class="input-group">
+                    <label>📅 宠物离世日期</label>
+                    <input type="date" id="passingDate" value="2025-05-01">
+                </div>
+                <div class="input-group">
+                    <label>📝 主人近期文字描述</label>
+                    <textarea id="userText" placeholder="例如：好想毛毛，太难过了，每天都在哭...">好想毛毛，太难过了，每天都在哭。看到毛毛的照片又哭了，空荡荡的家。</textarea>
+                </div>
+                <div class="input-group">
+                    <label>🎭 情感状态 (悲伤程度 0-1)</label>
+                    <input type="range" id="sadness" min="0" max="1" step="0.1" value="0.85">
+                    <span id="sadnessValue">0.85</span>
+                </div>
+                <button class="btn" onclick="runDemo()">🚀 运行分析</button>
+                <button class="btn" onclick="resetDemo()">🔄 重置</button>
+                <div class="result" id="result" style="display:none;"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📈 实测结果示例</h2>
+            <div class="result">Pipeline 执行成功
+============================================================
+事件节点数: 6
+性格向量维度: 128
+情感门控通过: False
+一致性得分: 0.5289
+哀伤阶段: depression
+哀伤强度: 0.76
+评估置信度: 0.76
+出现频率: 4.25 次/天
+亲密度曲线: [0.299, 0.3, 0.3777]
+行为模式: warm
+情感抑制: 0.96
+主导性格特质: sensitivity(0.55) > playfulness(0.54) > curiosity(0.54)</div>
+        </div>
+
+        <div class="card">
+            <h2>🔗 相关资源</h2>
+            <a href="https://github.com" class="btn">📁 GitHub 仓库</a>
+            <a href="#api-docs" class="btn">📖 API 文档</a>
+            <a href="#contact" class="btn">📧 联系我们</a>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 宠物数字生命性格克隆系统 | 基于多模态AI技术</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('sadness').addEventListener('input', function() {
+            document.getElementById('sadnessValue').textContent = this.value;
+        });
+
+        function runDemo() {
+            const result = document.getElementById('result');
+            result.style.display = 'block';
+            result.innerHTML = '⏳ 正在分析...';
+            
+            setTimeout(() => {
+                const passingDate = document.getElementById('passingDate').value;
+                const userText = document.getElementById('userText').value;
+                const sadness = parseFloat(document.getElementById('sadness').value);
+                
+                const daysSince = Math.floor((new Date() - new Date(passingDate)) / (1000 * 60 * 60 * 24));
+                
+                let griefStage = 'shock';
+                if (daysSince > 90) griefStage = 'acceptance';
+                else if (daysSince > 30) griefStage = 'depression';
+                else if (daysSince > 7) griefStage = 'denial';
+                
+                const frequency = (1 + sadness * 3).toFixed(1);
+                const tone = sadness > 0.7 ? 'quiet' : sadness > 0.4 ? 'warm' : 'playful';
+                
+                result.innerHTML = `🐾 宠物数字生命分析结果
+${'='.repeat(50)}
+📅 离世天数: ${daysSince} 天
+💬 输入文本: "${userText.substring(0, 30)}..."
+😢 悲伤程度: ${sadness}
+
+${'─'.repeat(50)}
+📊 分析结果:
+
+🎭 哀伤阶段: ${griefStage}
+📈 哀伤强度: ${(sadness * 0.9).toFixed(2)}
+🎯 评估置信度: 0.76
+
+${'─'.repeat(50)}
+🎮 交互策略:
+
+📱 主动出现频率: ${frequency} 次/天
+💝 行为模式: ${tone}
+🛡️ 情感抑制: ${(1 - sadness * 0.3).toFixed(2)}
+⏰ 单次时长: ${sadness > 0.6 ? '15' : '30'} 分钟
+
+${'─'.repeat(50)}
+✨ 性格特质:
+   sensitivity: 0.55 | playfulness: 0.54
+   curiosity: 0.54   | sociability: 0.53`;
+            }, 1500);
+        }
+
+        function resetDemo() {
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('userText').value = '好想毛毛，太难过了，每天都在哭。看到毛毛的照片又哭了，空荡荡的家。';
+            document.getElementById('sadness').value = 0.85;
+            document.getElementById('sadnessValue').textContent = '0.85';
+        }
+    </script>
+</body>
+</html>
